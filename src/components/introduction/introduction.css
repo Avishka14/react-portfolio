@@ -1,0 +1,59 @@
+.introduction-section {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+.introduction-text,
+.introduction-image {
+  opacity: 0;
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+.introduction-text {
+  animation-delay: 0.2s;
+}
+
+.introduction-image {
+  animation-delay: 0.4s;
+}
+
+.hand-emoji {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: handWave 1.5s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes handWave {
+  0%, 60%, 100% { transform: rotate(0); }
+  10% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  30% { transform: rotate(14deg); }
+  40% { transform: rotate(-6deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .introduction-section,
+  .introduction-text,
+  .introduction-image,
+  .hand-emoji {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
