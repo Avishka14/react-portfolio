@@ -1,10 +1,13 @@
-import React from 'react'
-import Introduction from '../components/introduction/Introduction'
+import React from "react";
+import Introduction from "../components/introduction/Introduction";
+
 
 function Home() {
   return (
-   <Introduction/>
-  )
+    <>
+      <Introduction />
+    </>
+  );
 }
 
-export default Home
+export default Home;

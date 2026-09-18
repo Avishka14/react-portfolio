@@ -1,12 +1,14 @@
 import React from 'react'
 import GridBackground from '../GridBackground/GridBackground'
+import Header from '../Header/Header'
 
 function Introduction() {
   return (
     <GridBackground>
-      <div>
+       <Header/>
+
        
-      </div>
+      
     </GridBackground>
   )
 }
