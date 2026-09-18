@@ -8,18 +8,15 @@ function Header() {
     <header className="site-header">
       <div className="header-container">
 
-
         <a href="/" className="header-logo">
           Avishka Chamod
         </a>
-
 
         <nav className="desktop-nav" aria-label="Main navigation">
           <a href="#projects">Projects</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
         </nav>
-
 
         <button
           className={`mobile-menu-button ${menuOpen ? "open" : ""}`}

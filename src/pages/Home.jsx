@@ -1,11 +1,16 @@
 import React from "react";
-import Introduction from "../components/introduction/Introduction";
-
+import GridBackground from "../components/GridBackground/GridBackground";
+import Header from "../components/Header/Header";
+import Footer from "../components/Footer/Footer";
 
 function Home() {
   return (
     <>
-      <Introduction />
+     <GridBackground>
+      <Header />
+
+       <Footer/>  
+     </GridBackground>
     </>
   );
 }

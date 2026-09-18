@@ -1,0 +1,54 @@
+.footer {
+  background: transparent;
+  padding: 28px 48px;
+  animation: footerFadeIn 0.8s ease-out both;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-text {
+  font-size: 15px;
+  color: rgba(1, 1, 1, 0.993);
+  letter-spacing: 0.04em;
+}
+
+.footer-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #66d99a;
+  letter-spacing: 0.04em;
+}
+
+.footer-tech {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+
+@keyframes footerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .footer {
+    animation: none;
+  }
+}
