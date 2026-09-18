@@ -1,0 +1,133 @@
+
+.about-section {
+  width: 100%;
+  padding: 80px 6%;
+
+  animation: aboutFadeIn 0.8s ease-in-out;
+}
+
+.about-container {
+  max-width: 1300px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+
+.about-content,
+.tech-stack {
+  width: 100%;
+}
+
+
+
+.about-content h1,
+.tech-stack h1 {
+  margin-bottom: 30px;
+
+  font-size: 42px;
+  font-weight: 700;
+  color: #494545;
+}
+
+
+
+.about-content h2,
+.tech-stack h2 {
+  margin-bottom: 10px;
+
+  font-size: 18px;
+  font-weight: 600;
+  color: #000;
+}
+
+
+
+.about-content p,
+.tech-stack p {
+  margin-bottom: 20px;
+
+  color: #000;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+
+
+.academic {
+  margin-top: 45px;
+}
+
+.academic h2 {
+  margin-bottom: 15px;
+
+  font-size: 28px;
+  font-weight: 700;
+  color: #494545;
+}
+
+
+
+.tech-category {
+  margin-bottom: 28px;
+}
+
+.tech-category h2 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #000;
+}
+
+
+
+.tech-category p span {
+  position: relative;
+  display: inline-block;
+  margin: 2px 3px;
+  padding: 2px 7px;
+  color: #000;
+  font-weight: 500;
+  background: rgba(102, 217, 154, 0.18);
+  border-radius: 6px;
+  z-index: 0;
+}
+
+
+
+@keyframes aboutFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+@media (max-width: 900px) {
+  .about-container {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-section {
+    padding: 60px 20px;
+  }
+
+  .about-content h1,
+  .tech-stack h1 {
+    font-size: 34px;
+  }
+
+  .academic h2 {
+    font-size: 25px;
+  }
+}
+
