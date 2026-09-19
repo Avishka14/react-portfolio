@@ -6,6 +6,7 @@ import Introduction from "../components/introduction/Introduction";
 import About from "../components/About/About";
 import Projects from "../components/Projects/Projects";
 import LicensesCertifications from "../components/Certifications/LicensesCertifications";
+import Contact from "../components/Contact/Contact";
 
 function Home() {
   return (
@@ -17,6 +18,7 @@ function Home() {
       <About/>
       <LicensesCertifications/>
       <Projects/>
+      <Contact/>
 
        <Footer/>  
      </GridBackground>

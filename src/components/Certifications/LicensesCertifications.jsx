@@ -39,7 +39,7 @@ const LicensesCertifications = () => {
               key={certification.id}
               className="flex gap-5 border-b border-gray-200 py-6 first:pt-0"
             >
-
+              {/* Thumbnail */}
               <button
                 type="button"
                 onClick={() => openCertificate(certification)}
@@ -53,26 +53,30 @@ const LicensesCertifications = () => {
                 />
               </button>
 
-
+              {/* Details */}
               <div className="flex min-w-0 flex-col justify-center">
 
-                <h3 className="text-base font-semibold leading-snug text-black md:text-lg">
+                {/* Certification Title */}
+                <h3 className="text-lg font-semibold leading-snug text-black">
                   {certification.title}
                 </h3>
 
-                <p className="mt-1 text-sm text-gray-600">
+                {/* Provider */}
+                <p className="mt-1 text-[19px] text-gray-600">
                   {certification.provider}
                 </p>
 
-                <p className="mt-1 text-sm text-gray-500">
+                {/* Issued Date */}
+                <p className="mt-1 text-[19px] text-gray-500">
                   Issued {certification.issuedDate}
                 </p>
 
+                {/* Credential */}
                 <a
                   href={certification.credentialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative mt-2 w-fit text-sm font-semibold text-black"
+                  className="group relative mt-2 w-fit text-[19px] font-semibold text-black"
                 >
                   <span className="transition-colors duration-200 group-hover:text-[#66D99A]">
                     Show credential
@@ -99,7 +103,7 @@ const LicensesCertifications = () => {
         </div>
       </div>
 
-
+      {/* Certificate Modal */}
       {selectedCertification && (
         <div
           className={`certificate-overlay ${
@@ -113,8 +117,7 @@ const LicensesCertifications = () => {
             }`}
             onClick={(event) => event.stopPropagation()}
           >
-
-
+            {/* Close Button */}
             <button
               type="button"
               onClick={closeCertificate}
@@ -142,7 +145,7 @@ const LicensesCertifications = () => {
               ×
             </button>
 
-
+            {/* Certificate */}
             <img
               src={selectedCertification.image}
               alt={`${selectedCertification.title} certificate`}
