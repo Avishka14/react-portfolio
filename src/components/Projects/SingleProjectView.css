@@ -1,0 +1,124 @@
+.project-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px 16px;
+
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+
+  animation: projectBackdropFadeIn 0.35s ease forwards;
+}
+
+.project-modal {
+  position: relative;
+
+  width: 100%;
+  max-width: 896px;
+  max-height: 90vh;
+
+  overflow-y: auto;
+
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 28px;
+
+  background: rgba(255, 255, 255, 0.95);
+
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+
+  backdrop-filter: blur(20px);
+
+  animation: projectModalFadeIn 0.35s ease forwards;
+}
+
+
+@keyframes projectBackdropFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes projectModalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+.project-modal-backdrop.project-modal-closing {
+  animation: projectBackdropFadeOut 0.35s ease forwards;
+}
+
+.project-modal.project-modal-closing {
+  animation: projectModalFadeOut 0.35s ease forwards;
+}
+
+@keyframes projectBackdropFadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes projectModalFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+}
+
+
+.project-carousel-image {
+  animation: projectImageFade 0.5s ease-in-out;
+}
+
+@keyframes projectImageFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+.project-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.project-modal::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.project-modal::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #d1d5db;
+}
+
+.project-modal::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
