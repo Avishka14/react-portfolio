@@ -5,6 +5,7 @@ import Footer from "../components/Footer/Footer";
 import Introduction from "../components/introduction/Introduction";
 import About from "../components/About/About";
 import Projects from "../components/Projects/Projects";
+import LicensesCertifications from "../components/Certifications/LicensesCertifications";
 
 function Home() {
   return (
@@ -14,6 +15,7 @@ function Home() {
 
       <Introduction/>
       <About/>
+      <LicensesCertifications/>
       <Projects/>
 
        <Footer/>  

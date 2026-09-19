@@ -1,0 +1,59 @@
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.certificate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.8);
+  animation: certificateIn 250ms ease-out forwards;
+}
+
+.certificate-container {
+  position: relative;
+  max-width: 95vw;
+  max-height: 95vh;
+  animation: certificateIn 250ms ease-out forwards;
+}
+
+.certificate-overlay-closing,
+.certificate-container-closing {
+  animation: certificateOut 250ms ease-in forwards;
+}
+
+@keyframes certificateIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes certificateOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
