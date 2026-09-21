@@ -31,7 +31,7 @@ function Projects() {
   };
 
   return (
-    <section className="px-6 py-16">
+    <section className="px-6 py-16" id="projects">
 
 
       <div className="mx-auto mb-10 max-w-6xl">

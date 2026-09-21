@@ -4,7 +4,7 @@ import "./introduction.css";
 
 function Introduction() {
   return (
-    <section className="introduction-section flex items-center px-6 md:px-12 lg:px-20 py-6">
+    <section className="introduction-section flex items-center px-6 md:px-12 lg:px-20 py-6" id="top">
       <div className="max-w-7xl w-full mx-auto flex flex-col-reverse md:flex-row items-center justify-between gap-10">
 
         <header className="introduction-text flex-1 text-center md:text-left">

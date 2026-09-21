@@ -26,7 +26,6 @@ const LicensesCertifications = () => {
       id="certifications"
     >
       <div className="mx-auto w-[92%] max-w-4xl">
-
         <div className="mb-6">
           <h2 className="text-2xl font-bold text-black md:text-3xl">
             Licenses & Certifications
@@ -37,13 +36,12 @@ const LicensesCertifications = () => {
           {CertificationData.map((certification) => (
             <article
               key={certification.id}
-              className="flex gap-5 border-b border-gray-200 py-6 first:pt-0"
+              className="flex gap-3 border-b border-gray-200 py-4 first:pt-0 sm:gap-5 sm:py-6"
             >
-              {/* Thumbnail */}
               <button
                 type="button"
                 onClick={() => openCertificate(certification)}
-                className="h-[140px] w-[210px] shrink-0 cursor-pointer overflow-hidden border border-gray-300 bg-white p-0"
+                className="h-[80px] w-[120px] shrink-0 cursor-pointer overflow-hidden border border-gray-300 bg-white p-0 sm:h-[140px] sm:w-[210px]"
                 aria-label={`View ${certification.title}`}
               >
                 <img
@@ -53,30 +51,24 @@ const LicensesCertifications = () => {
                 />
               </button>
 
-              {/* Details */}
               <div className="flex min-w-0 flex-col justify-center">
-
-                {/* Certification Title */}
-                <h3 className="text-lg font-semibold leading-snug text-black">
+                <h3 className="text-sm font-semibold leading-snug text-black sm:text-lg">
                   {certification.title}
                 </h3>
 
-                {/* Provider */}
-                <p className="mt-1 text-[19px] text-gray-600">
+                <p className="mt-0.5 text-sm text-gray-600 sm:mt-1 sm:text-[19px]">
                   {certification.provider}
                 </p>
 
-                {/* Issued Date */}
-                <p className="mt-1 text-[19px] text-gray-500">
+                <p className="mt-0.5 text-sm text-gray-500 sm:mt-1 sm:text-[19px]">
                   Issued {certification.issuedDate}
                 </p>
 
-                {/* Credential */}
                 <a
                   href={certification.credentialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative mt-2 w-fit text-[19px] font-semibold text-black"
+                  className="group relative mt-1 w-fit text-sm font-semibold text-black sm:mt-2 sm:text-[19px]"
                 >
                   <span className="transition-colors duration-200 group-hover:text-[#66D99A]">
                     Show credential
@@ -103,7 +95,6 @@ const LicensesCertifications = () => {
         </div>
       </div>
 
-      {/* Certificate Modal */}
       {selectedCertification && (
         <div
           className={`certificate-overlay ${
@@ -117,7 +108,6 @@ const LicensesCertifications = () => {
             }`}
             onClick={(event) => event.stopPropagation()}
           >
-            {/* Close Button */}
             <button
               type="button"
               onClick={closeCertificate}
@@ -145,7 +135,6 @@ const LicensesCertifications = () => {
               ×
             </button>
 
-            {/* Certificate */}
             <img
               src={selectedCertification.image}
               alt={`${selectedCertification.title} certificate`}
