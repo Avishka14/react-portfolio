@@ -2,23 +2,20 @@ const projectData = [
  {
   id: 1,
   title: "QuizBot",
-  logo: "/logos/quizbot.png",
+  logo: "/logos/spring.svg",
 
   images: [
-    "/project-img/quizbot/1.png",
-    "/project-img/quizbot/2.png",
-    "/project-img/quizbot/3.png",
   ],
 
   description:
-    "AI-powered quiz generation and management platform.",
+    "An AI-powered Quiz Generation Tool built with Spring Boot, React, and the OpenRouter API. It generates quizzes dynamically using AI and is fully containerized with Docker for easy deployment and scalability.",
 
-  techStack: ["Java", "Spring Boot", "React", "MySQL", "JWT"],
-
+  techStack: ["Spring Boot", "Spring Security", "OpenID Connect", "JWT", "React", "PostgreSQL", "Docker", "OpenRouter API"],
+  
   documentation:
     "QuizBot is a full-stack AI-powered quiz platform that allows users to generate quizzes, manage questions, attempt quizzes, and track their results.",
 
-  githubLink: "https://github.com/Avishka14/QuizBot",
+  githubLink: "https://github.com/Avishka14/quizbot-parent",
   liveLink: "#",
   youtubeLink: "https://www.youtube.com/watch?v=Ik_zVSHwjSQ",
 }
