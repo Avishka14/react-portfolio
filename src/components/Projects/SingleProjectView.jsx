@@ -189,18 +189,6 @@ function SingleProjectView({ project, onClose }) {
             </div>
           </div>
 
-          {project.documentation && (
-            <div className="mt-7">
-              <h3 className="text-lg font-semibold text-gray-900">
-                Short Description
-              </h3>
-
-              <p className="mt-2 leading-7 text-gray-600">
-                {project.documentation}
-              </p>
-            </div>
-          )}
-
           <div className="mt-8 flex flex-wrap gap-3">
             {project.githubLink && (
               <a
