@@ -6,6 +6,8 @@ import {
   ExternalLink,
 } from "lucide-react";
 import "./SingleProjectView.css";
+import YouTubeEmbed from "./YouTubeEmbed";
+import { getYouTubeId } from "../../utils/getYouTubeId";
 
 function SingleProjectView({ project, onClose }) {
   const [currentImage, setCurrentImage] = useState(0);
@@ -17,9 +19,12 @@ function SingleProjectView({ project, onClose }) {
       ? [project.logo]
       : [];
 
+  // true only when the project has a valid YouTube link
+  const hasVideo = Boolean(getYouTubeId(project?.youtubeLink));
 
+  // Auto-rotate images (paused while the video is shown)
   useEffect(() => {
-    if (!project || images.length <= 1 || isClosing) {
+    if (!project || hasVideo || images.length <= 1 || isClosing) {
       return;
     }
 
@@ -30,7 +35,7 @@ function SingleProjectView({ project, onClose }) {
     }, 4000);
 
     return () => clearInterval(interval);
-  }, [project, images.length, isClosing]);
+  }, [project, hasVideo, images.length, isClosing]);
 
   if (!project) {
     return null;
@@ -69,7 +74,6 @@ function SingleProjectView({ project, onClose }) {
         }`}
         onClick={(e) => e.stopPropagation()}
       >
-
         <button
           onClick={handleClose}
           className="absolute right-5 top-5 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-gray-700 shadow-sm transition hover:bg-gray-100"
@@ -78,57 +82,64 @@ function SingleProjectView({ project, onClose }) {
           <X size={20} />
         </button>
 
- 
-        <div className="relative h-[400px] overflow-hidden rounded-t-[28px] bg-gray-100 md:h-[500px]">
-          {images.length > 0 && (
-            <div
-              key={images[currentImage]}
-              className="project-carousel-image h-full w-full"
-            >
-              <img
-                src={images[currentImage]}
-                alt={`${project.title} screenshot ${currentImage + 1}`}
-                className="h-full w-full object-contain"
-              />
-            </div>
-          )}
-
-          {images.length > 1 && (
-            <>
-              <button
-                onClick={previousImage}
-                className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/60"
-                aria-label="Previous image"
+        {/* ===== MEDIA: YouTube video if available, otherwise image carousel ===== */}
+        {hasVideo ? (
+          <YouTubeEmbed
+            url={project.youtubeLink}
+            title={`${project.title} demo video`}
+            className="rounded-t-[28px]"
+          />
+        ) : (
+          <div className="relative h-[400px] overflow-hidden rounded-t-[28px] bg-gray-100 md:h-[500px]">
+            {images.length > 0 && (
+              <div
+                key={images[currentImage]}
+                className="project-carousel-image h-full w-full"
               >
-                <ChevronLeft size={22} />
-              </button>
-
-              <button
-                onClick={nextImage}
-                className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/60"
-                aria-label="Next image"
-              >
-                <ChevronRight size={22} />
-              </button>
-
-              <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/30 px-3 py-2 backdrop-blur-sm">
-                {images.map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setCurrentImage(index)}
-                    aria-label={`Go to image ${index + 1}`}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      index === currentImage
-                        ? "w-5 bg-white"
-                        : "w-1.5 bg-white/50"
-                    }`}
-                  />
-                ))}
+                <img
+                  src={images[currentImage]}
+                  alt={`${project.title} screenshot ${currentImage + 1}`}
+                  className="h-full w-full object-contain"
+                />
               </div>
-            </>
-          )}
-        </div>
+            )}
 
+            {images.length > 1 && (
+              <>
+                <button
+                  onClick={previousImage}
+                  className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/60"
+                  aria-label="Previous image"
+                >
+                  <ChevronLeft size={22} />
+                </button>
+
+                <button
+                  onClick={nextImage}
+                  className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/60"
+                  aria-label="Next image"
+                >
+                  <ChevronRight size={22} />
+                </button>
+
+                <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/30 px-3 py-2 backdrop-blur-sm">
+                  {images.map((_, index) => (
+                    <button
+                      key={index}
+                      onClick={() => setCurrentImage(index)}
+                      aria-label={`Go to image ${index + 1}`}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${
+                        index === currentImage
+                          ? "w-5 bg-white"
+                          : "w-1.5 bg-white/50"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        )}
 
         <div className="p-6 md:p-8">
           <div className="flex items-center gap-4">
@@ -151,7 +162,6 @@ function SingleProjectView({ project, onClose }) {
             </div>
           </div>
 
-
           <div className="mt-7">
             <h3 className="text-lg font-semibold text-gray-900">
               Overview
@@ -161,7 +171,6 @@ function SingleProjectView({ project, onClose }) {
               {project.description}
             </p>
           </div>
-
 
           <div className="mt-7">
             <h3 className="text-lg font-semibold text-gray-900">
@@ -180,7 +189,6 @@ function SingleProjectView({ project, onClose }) {
             </div>
           </div>
 
-
           {project.documentation && (
             <div className="mt-7">
               <h3 className="text-lg font-semibold text-gray-900">
@@ -192,7 +200,6 @@ function SingleProjectView({ project, onClose }) {
               </p>
             </div>
           )}
-
 
           <div className="mt-8 flex flex-wrap gap-3">
             {project.githubLink && (

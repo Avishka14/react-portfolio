@@ -20,6 +20,7 @@ const projectData = [
 
   githubLink: "https://github.com/Avishka14/QuizBot",
   liveLink: "#",
+  youtubeLink: "https://www.youtube.com/watch?v=Ik_zVSHwjSQ",
 }
 ];
 
