@@ -192,7 +192,7 @@ function SingleProjectView({ project, onClose }) {
           {project.documentation && (
             <div className="mt-7">
               <h3 className="text-lg font-semibold text-gray-900">
-                Documentation
+                Short Description
               </h3>
 
               <p className="mt-2 leading-7 text-gray-600">
@@ -209,7 +209,7 @@ function SingleProjectView({ project, onClose }) {
                 rel="noopener noreferrer"
                 className="rounded-xl bg-gray-900 px-5 py-3 text-sm font-medium text-white transition hover:bg-gray-800"
               >
-                Source Code
+                Source Code / Documentation
               </a>
             )}
 
