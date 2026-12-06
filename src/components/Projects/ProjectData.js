@@ -12,9 +12,6 @@ const projectData = [
 
   techStack: ["Spring Boot", "Spring Security", "OpenID Connect", "JWT", "React", "PostgreSQL", "Docker", "OpenRouter API"],
   
-  documentation:
-    "QuizBot is a full-stack AI-powered quiz platform that allows users to generate quizzes, manage questions, attempt quizzes, and track their results.",
-
   githubLink: "https://github.com/Avishka14/quizbot-parent",
   liveLink: "#",
   youtubeLink: "https://www.youtube.com/watch?v=Ik_zVSHwjSQ",

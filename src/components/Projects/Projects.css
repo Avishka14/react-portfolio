@@ -26,12 +26,13 @@
 }
 
 /* ---------- Tech stack chips ---------- */
+
 .project-chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 
-  padding: 9px 16px;
+  padding: 6px 12px;
 
   border: 1.5px solid #66d99a;
   border-radius: 999px;
@@ -39,9 +40,17 @@
   background: #ffffff;
   color: #000000;
 
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1;
+}
+
+.project-chip::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #2fb872;
 }
 
 .project-chip::before {
