@@ -15,7 +15,26 @@ const projectData = [
   githubLink: "https://github.com/Avishka14/quizbot-parent",
   liveLink: "#",
   youtubeLink: "https://www.youtube.com/watch?v=Ik_zVSHwjSQ",
+},
+
+{
+  id: 2,
+  title: "envkeep",
+  logo: "/logos/python.svg",
+
+  images: [
+  ],
+
+  description:
+    "a CLI tool that keeps your .env files in sync with .env.example, catching missing, extra, and empty variables before they break your application.",
+
+  techStack: ["Python", "Typer", "Rich", "PyYAML", "pytest", "GitHub Actions", "PyPI"],
+  
+  githubLink: "https://github.com/Avishka14/envkeep",
+  liveLink: "#",
+  youtubeLink: "https://www.youtube.com/watch?v=5SjdEmeFCsA",
 }
+
 ];
 
 export default projectData;
