@@ -1,7 +1,6 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { GithubIcon } from "@hugeicons/core-free-icons";
+import { FaGithub } from "react-icons/fa";
 import "./Projects.css";
 
 function ProjectCard({
@@ -49,7 +48,7 @@ function ProjectCard({
           className="project-btn project-btn-secondary"
         >
           <span className="project-btn-icon">
-            <HugeiconsIcon icon={GithubIcon} size={18} />
+            <FaGithub size={18} />
           </span>
           Source Code
         </a>
