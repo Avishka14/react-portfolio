@@ -189,18 +189,6 @@ function SingleProjectView({ project, onClose }) {
             </div>
           </div>
 
-          {project.documentation && (
-            <div className="mt-7">
-              <h3 className="text-lg font-semibold text-gray-900">
-                Documentation
-              </h3>
-
-              <p className="mt-2 leading-7 text-gray-600">
-                {project.documentation}
-              </p>
-            </div>
-          )}
-
           <div className="mt-8 flex flex-wrap gap-3">
             {project.githubLink && (
               <a
@@ -209,7 +197,7 @@ function SingleProjectView({ project, onClose }) {
                 rel="noopener noreferrer"
                 className="rounded-xl bg-gray-900 px-5 py-3 text-sm font-medium text-white transition hover:bg-gray-800"
               >
-                Source Code
+                Source Code / Documentation
               </a>
             )}
 

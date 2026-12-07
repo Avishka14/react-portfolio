@@ -1,0 +1,161 @@
+/* ---------- Card: slowly moving green / white gradient ---------- */
+.project-card {
+  border: 1px solid #66d99a55;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #66d99a45 25%,
+    #ffffff 50%,
+    #66d99a35 75%,
+    #ffffff 100%
+  );
+  background-size: 300% 300%;
+
+  animation: projectCardGradient 14s ease-in-out infinite alternate;
+}
+
+@keyframes projectCardGradient {
+  from {
+    background-position: 0% 0%;
+  }
+
+  to {
+    background-position: 100% 100%;
+  }
+}
+
+/* ---------- Tech stack chips ---------- */
+
+.project-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 6px 12px;
+
+  border: 1.5px solid #66d99a;
+  border-radius: 999px;
+
+  background: #ffffff;
+  color: #000000;
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.project-chip::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #2fb872;
+}
+
+.project-chip::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #2fb872;
+}
+
+/* ---------- Buttons ---------- */
+.project-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 16px;
+
+  border-radius: 10px;
+
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.project-btn:hover {
+  transform: translateY(-2px);
+}
+
+.project-btn:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.12s;
+}
+
+.project-btn:focus-visible {
+  outline: 2px solid #2fb872;
+  outline-offset: 2px;
+}
+
+/* Source Code button */
+.project-btn-secondary {
+  border: 1px solid #e5e7eb;
+  background: rgba(255, 255, 255, 0.8);
+  color: #374151;
+  font-weight: 500;
+}
+
+.project-btn-secondary:hover {
+  border-color: #111827;
+  background: #111827;
+  color: #ffffff;
+  box-shadow: 0 8px 18px -6px rgba(17, 24, 39, 0.35);
+}
+
+/* More button */
+.project-btn-primary {
+  border: 1px solid transparent;
+  background: #66d99a;
+  color: #111827;
+  font-weight: 600;
+}
+
+.project-btn-primary:hover {
+  background: #52cc88;
+  box-shadow: 0 8px 18px -6px rgba(47, 184, 114, 0.6);
+}
+
+/* Icons inside buttons */
+.project-btn-icon,
+.project-btn-arrow {
+  display: inline-flex;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-btn-secondary:hover .project-btn-icon {
+  transform: scale(1.15) rotate(-8deg);
+}
+
+.project-btn-primary:hover .project-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    animation: none;
+  }
+
+  .project-btn,
+  .project-btn-icon,
+  .project-btn-arrow {
+    transition: none;
+  }
+
+  .project-btn:hover,
+  .project-btn:active,
+  .project-btn-secondary:hover .project-btn-icon,
+  .project-btn-primary:hover .project-btn-arrow {
+    transform: none;
+  }
+}
