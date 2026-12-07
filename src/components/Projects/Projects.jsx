@@ -31,17 +31,16 @@ function Projects() {
   };
 
   return (
-    <section className="px-6 py-16" id="projects">
+    <section className="px-4 py-10 md:px-6 md:py-16" id="projects">
 
-
-      <div className="mx-auto mb-10 max-w-6xl">
-        <h2 className="text-3xl font-bold text-gray-900 md:text-4xl">
+      <div className="mx-auto mb-6 max-w-6xl md:mb-10">
+        <h2 className="text-2xl font-bold text-gray-900 md:text-4xl">
           Featured Projects
         </h2>
       </div>
 
 
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
         {currentProjects.map((project) => (
           <ProjectCard
             key={project.id}
