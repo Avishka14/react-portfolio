@@ -93,7 +93,7 @@ function Contact() {
           </a>
 
           <a
-            href="https://www.linkedin.com/in/avishkachamod/"
+            href="https://www.linkedin.com/in/avishka-chamod-hemachandra-04641227b/"
             target="_blank"
             rel="noopener noreferrer"
             className="
