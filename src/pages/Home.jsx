@@ -7,6 +7,7 @@ import About from "../components/About/About";
 import Projects from "../components/Projects/Projects";
 import LicensesCertifications from "../components/Certifications/LicensesCertifications";
 import Contact from "../components/Contact/Contact";
+import GithubActivity from "../components/GithubStats/GithubActivity";
 
 function Home() {
   return (
@@ -18,10 +19,12 @@ function Home() {
       <About/>
       <LicensesCertifications/>
       <Projects/>
+      <GithubActivity/>
       <Contact/>
 
        <Footer/>  
      </GridBackground>
+
     </>
   );
 }
